@@ -200,15 +200,15 @@ export async function cmdHarden(args: Args, meta: Meta): Promise<number> {
   const parsed = found && settingDays(setting, found.value);
   const target = settingLine(pm, wanted);
 
-  if (found && parsed && parsed.days >= wanted) {
-    out(`  ${c.green('✓')} Already enforced: ${parsed.days}d via ${setting.key} in ${where}.\n`);
-    return finish('enforced', EXIT.ok, { file, days: parsed.days });
-  }
   if (found && (!parsed || parsed.fixedDate)) {
-    // `false`, an env placeholder, a fixed date or a form we can't read: the repo chose it; don't second-guess.
+    // `false`, an env placeholder, a fixed date (a freeze that ages every day, not a rolling cooldown) or a form we can't read: the repo chose it; don't second-guess.
     out(`  ${c.yellow('!')} ${where} sets ${setting.key} to ${found.value}, which package-guidance leaves alone.`);
     out(`    To enforce a ${wanted}d cooldown, set it to: ${c.cyan(target)}\n`);
     return finish('unreadable', EXIT.ok, { file, value: found.value });
+  }
+  if (found && parsed && parsed.days >= wanted) {
+    out(`  ${c.green('✓')} Already enforced: ${parsed.days}d via ${setting.key} in ${where}.\n`);
+    return finish('enforced', EXIT.ok, { file, days: parsed.days });
   }
 
   const version = installedVersion(pm);
