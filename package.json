@@ -1,6 +1,6 @@
 {
   "name": "package-guidance",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stop your coding agent from installing 2023. Picks the right package, the newest settled version, and blocks hallucinated, deprecated and vulnerable dependencies.",
   "type": "module",
   "bin": {

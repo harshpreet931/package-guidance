@@ -1,6 +1,6 @@
 {
   "name": "package-guidance",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stops your coding agent from installing hallucinated, deprecated, vulnerable or hours-old packages. A skill for choosing dependencies plus a hook that checks every npm/pnpm/yarn/bun/pip/uv install.",
   "author": {
     "name": "Harshpreet Singh",

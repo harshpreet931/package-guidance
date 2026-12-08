@@ -25,7 +25,7 @@ Agents install fresh versions within hours of release, and so do worms. Before a
 Check every package you are about to add, in one call:
 
 ```sh
-npx -y package-guidance@0.1.0 check <pkg> [<pkg>@<range> ...] --json
+npx -y package-guidance@0.1.1 check <pkg> [<pkg>@<range> ...] --json
 ```
 
 - For Python add `--pypi` and use pip syntax: `check --pypi "pydantic>=2" fastapi`.
@@ -52,13 +52,13 @@ Act on each result's `verdict`:
 When a result carries a `guide`, or when you scaffold anything with a framework, read the guide before writing config. Version jumps change setup (Tailwind v4 has no `tailwind.config.js` by default; ESLint 9+ uses `eslint.config.js`):
 
 ```sh
-npx -y package-guidance@0.1.0 guide <id>        # print one guide
-npx -y package-guidance@0.1.0 guide "<query>"   # search: "tailwind setup", "react scaffold", "python lint"
+npx -y package-guidance@0.1.1 guide <id>        # print one guide
+npx -y package-guidance@0.1.1 guide "<query>"   # search: "tailwind setup", "react scaffold", "python lint"
 ```
 
 ## Step 3. Existing projects
 
-To audit what a project already declares, or before upgrading dependencies, run `npx -y package-guidance@0.1.0 scan --json` (add `--pypi` for Python), then fix the `block` results first. To make the package manager enforce a cooldown for everyone in the repo, run `npx -y package-guidance@0.1.0 harden`, and add `--write` only if the user agrees to the config change.
+To audit what a project already declares, or before upgrading dependencies, run `npx -y package-guidance@0.1.1 scan --json` (add `--pypi` for Python), then fix the `block` results first. To make the package manager enforce a cooldown for everyone in the repo, run `npx -y package-guidance@0.1.1 harden`, and add `--write` only if the user agrees to the config change.
 
 ## Step 4. Disclose
 
