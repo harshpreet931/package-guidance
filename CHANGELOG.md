@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (2026-12-08)
+
+- `harden`: a fixed `exclude-newer` date in uv config is a freeze, not a rolling cooldown. Once that date was more than 7 days old, `harden` reported it as "Already enforced: 23.28623773148148d". It now leaves the repo's choice alone and shows the rolling setting (`exclude-newer = "7 days"`) to use instead.
+
+## 0.1.0 (2026-11-17)
 
 First release.
 
