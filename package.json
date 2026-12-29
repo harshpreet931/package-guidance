@@ -54,7 +54,7 @@
     "url": "git+https://github.com/harshpreet931/package-guidance.git"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
-    "typescript": "7.0.2"
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
   }
 }
